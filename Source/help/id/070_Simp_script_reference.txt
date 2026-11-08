@@ -57,9 +57,9 @@ ifflag(20,cutscene) - Jika tanda 20 AKTIF, buka skrip "cutscene", jika tidak
                       lanjutkan di skrip saat ini.
 Catatan: Di Ved, Anda juga dapat menggunakan nama bendera alih-alih angka.
 
-iftrinkets¤(angka,namaskrip)\h#w
+iftrinkets¤(jumlah,namaskrip)\h#w
 
-Jika jumlah trinket Anda >= angka, masuk ke script dengan nama namaskrip.
+Jika jumlah trinket Anda >= jumlah, masuk ke script dengan nama namaskrip.
 Jika jumlah trinket Anda < jumlah, lanjutkan di skrip saat ini.
 Contoh:
 iftrinkets(3,enoughtrinkets) - Jika Anda memiliki 3 atau lebih trinket,
@@ -68,9 +68,9 @@ iftrinkets(3,enoughtrinkets) - Jika Anda memiliki 3 atau lebih trinket,
 Ini adalah praktik umum untuk menggunakan 0 sebagai jumlah minimum trinket,
 sebagai cara untuk memuat skrip dalam hal apa pun.
 
-iftrinketsless¤(angka,namaskrip)\h#w
+iftrinketsless¤(jumlah,namaskrip)\h#w
 
-Jika jumlah trinket Anda < angka, masuk ke script dengan nama namaskrip.
+Jika jumlah trinket Anda < jumlah, masuk ke script dengan nama namaskrip.
 Jika jumlah trinket Anda >= jumlah, lanjutkan di skrip saat ini.
 
 destroy¤(apapun)\h#w
@@ -82,7 +82,7 @@ warptokens - Token warp
 gravitylines - Garis gravitasi
 platforms - Tidak berfungsi dengan benar
 moving - Platform bergerak (ditambahkan di 2.4)
-dissapear - Platform yang menghilang (ditambahkan di 2.4)
+disappear - Platform yang menghilang (ditambahkan di 2.4)
 
 music¤(nomor)\h#w
 
@@ -179,7 +179,7 @@ ifversion¤(versi,skrip)\w#h
 Periksa apakah versi game saat ini adalah versi yang ditentukan atau lebih tinggi,
 dan jika ya, lompat ke skrip kustom yang diberikan.
 
-version - The minimum version number, separated with dots (e.g. ¤2.6¤ or ¤2.6.0¤)\nn&Znn&Z
+versi - Nomor versi minimum, dipisahkan dengan titik (misalnya ¤2.6¤ atau ¤2.6.0¤)\nn&Znn&Z
 skrip - Skrip khusus untuk melompati, jika pemeriksaan berhasil
 
 Perintah ini ditambahkan pada versi 2.5. Sesuai rancangannya, perintah ini\g

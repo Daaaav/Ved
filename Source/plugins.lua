@@ -362,7 +362,7 @@ function loadpluginpages()
 		table.insert(helppages, {
 			subj = v.info.shortname,
 			imgs = {},
-			cont = (v.info.supported and "" or langkeys(L.PLUGIN_NOT_SUPPORTED, {v.info.minimumved}) .. "\n\n")
+			cont = (v.info.supported and "" or langkeys(L.PLUGIN_NOT_SUPPORTED_TOO_NEW, {v.info.minimumved}) .. "\n\n")
 				.. (v.info.overrideinfo and v.info.description or v.info.longname .. "\\Gh#\n\n"
 				.. plugin_author_and_version(v.info) .. "\n\\-\n\n"
 				.. description

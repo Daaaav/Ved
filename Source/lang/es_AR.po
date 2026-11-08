@@ -2181,8 +2181,18 @@ msgctxt "L.ALL_PLUGINS_NOPLUGINS"
 msgid "You do not have any plugins yet."
 msgstr ""
 
-msgctxt "L.PLUGIN_NOT_SUPPORTED"
-msgid "[This plugin is not supported because it requires Ved $1 or higher!]\\r"
+msgctxt "L.PLUGIN_NOT_SUPPORTED_TOO_NEW"
+msgid "This plugin is not supported because it requires Ved $1 or higher!"
+msgstr ""
+
+msgctxt "L.PLUGIN_NOT_SUPPORTED_TOO_OLD"
+msgid ""
+"This plugin no longer works in Ved $1!\n"
+"Check if an update is available for it."
+msgstr ""
+
+msgctxt "L.PLUGIN_NOT_SUPPORTED_DISABLED"
+msgid "This plugin is currently disabled."
 msgstr ""
 
 #. by Person
@@ -2581,6 +2591,36 @@ msgctxt "L.INFO"
 msgid "Information"
 msgstr "Informacion de renderizador:"
 
+msgctxt "L.ENABLE"
+msgid "Enable"
+msgstr ""
+
+msgctxt "L.DISABLE"
+msgid "Disable"
+msgstr ""
+
+msgctxt "L.DISABLE_PLUGIN_SYSTEM"
+msgid "Disable plugin system"
+msgstr ""
+
+msgctxt "L.ENABLE_PLUGIN_SYSTEM"
+msgid "Enable plugin system"
+msgstr ""
+
+msgctxt "L.PLUGIN_SYSTEM_DISABLED"
+msgid "The plugin system is currently disabled - no plugins have been loaded."
+msgstr ""
+
+#. as standard = with standard functionality
+msgctxt "L.CONFIRM_DISABLE_PLUGIN_SYSTEM"
+msgid ""
+"As long as the plugin system is disabled, Ved will work as standard (without any plugins.)\n"
+"\n"
+"You will not lose your plugins and nothing will be reset.\n"
+"\n"
+"Do you want to turn off the plugin system?"
+msgstr ""
+
 msgctxt "L.CONFIRM_INSTALL_PLUGIN"
 msgid "Install this plugin?"
 msgstr ""
@@ -2605,12 +2645,35 @@ msgctxt "L.DONE_INSTALLING_PLUGIN"
 msgid "Done! Restart Ved to see the new plugin working."
 msgstr ""
 
+msgctxt "L.DONE_ENABLING_PLUGIN"
+msgid "Plugin enabled! Restart Ved to see it working."
+msgstr ""
+
+msgctxt "L.DONE_DISABLING_PLUGIN"
+msgid "Plugin disabled! Restart Ved to see it stop working."
+msgstr ""
+
+msgctxt "L.DONE_ENABLING_PLUGIN_SYSTEM"
+msgid "Plugin system enabled! Restart Ved to see your plugins working."
+msgstr ""
+
+msgctxt "L.DONE_DISABLING_PLUGIN_SYSTEM"
+msgid "Plugin system disabled! Restart Ved to see your plugins stop working."
+msgstr ""
+
 msgctxt "L.RESTART_NEEDED"
 msgid "Restart needed!"
 msgstr ""
 
 msgctxt "L.CANNOT_DELETE_FOLDER_PLUGIN"
 msgid "This plugin is a folder, please remove it manually."
+msgstr ""
+
+msgctxt "L.DELETE_FILE_ERROR"
+msgid ""
+"Could not delete the file $1.\n"
+"\n"
+"Please try removing it manually."
 msgstr ""
 
 #, fuzzy

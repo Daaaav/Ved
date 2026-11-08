@@ -320,9 +320,9 @@ flag¤(n,on/off)\w#h
 
 Perilaku yang sama seperti perintah yang disederhanakan
 
-flash¤(panjang)\w#h
+flash¤(durasi)\w#h
 
-Membuat layar menjadi putih untuk ¤panjang¤ jumlah frame.\nn&Z
+Membuat layar menjadi putih untuk ¤durasi¤ jumlah frame.\nn&Z
 
 durasi - Jumlah frame. 30 frame hampir satu detik.
 
@@ -494,7 +494,7 @@ ifversion¤(versi,skrip)\w#h
 Periksa apakah versi game saat ini adalah versi yang ditentukan atau lebih tinggi,
 dan jika ya, lompat ke skrip kustom yang diberikan.
 
-version - The minimum version number, separated with dots (e.g. ¤2.6¤ or ¤2.6.0¤)\nn&Znn&Z
+versi - Nomor versi minimum, dipisahkan dengan titik (misalnya ¤2.6¤ atau ¤2.6.0¤)\nn&Znn&Z
 skrip - Skrip khusus untuk melompati, jika pemeriksaan berhasil
 
 Perintah ini ditambahkan pada versi 2.5. Sesuai rancangannya, perintah ini\g
@@ -592,7 +592,7 @@ playef¤(suara)\w#h
 
 Putar efek suara berdasarkan ID numerik.
 Sejak versi 2.5, ID suara dapat berupa nama file untuk suara kustom,\g
-misalnya ¤hello.wav¤ adalah ¤playef(hello)¤. Spasi dihilangkan dan huruf\gnn&Znn&Z
+misalnya ¤hello.wav¤ adalah ¤playef(hello)¤. Spasi dihilangkan dan huruf\gnZnn&Z
 besar/kecil diubah menjadi huruf kecil.\g
 
 suara - ID Suara
@@ -803,9 +803,9 @@ gunakan itu!
 
 text¤(warna,x,y,baris)\w#h
 
-Store a text box in memory with color, position and number of lines. Usually, the
-#position(type,above/below)¤position¤ command is used after the text command (and its lines of text), which\Lwl&Z
-will overwrite the coordinates given here, so these are usually left as 0.
+Simpan kotak teks dalam memori dengan warna, posisi dan jumlah baris. Biasanya,
+perintah ¤#position(tipe,above/below)¤position¤ digunakan setelah perintah teks (dan baris teksnya), yang akan\nLwl&Z
+menimpa koordinat yang diberikan di sini, jadi ini biasanya dibiarkan sebagai 0.
 
 warna - cyan/player/blue/red/yellow/green/purple/gray/white/orange/transparent
 x - Posisi x dari kotak teks
@@ -814,7 +814,7 @@ baris - Jumlah baris
 
 Warna ¤transparent¤ ditambahkan di 2.4, bersama dengan kotak teks berwana\gn&Zg
 sewenang-wenang. Koordinatnya bisa -500 untuk memusatkan kotak teks pada sumbu\g
-masing-masing (jika Anda tidak ingin menggunakan ¤#position(type,above/below)¤position¤.\gLwl&Zg
+masing-masing (jika Anda tidak ingin menggunakan ¤#position(tipe,above/below)¤position¤.\gLwl&Zg
 
 textboxactive\w#h
 

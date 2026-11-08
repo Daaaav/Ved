@@ -646,7 +646,7 @@ position¤(тип,above/below)\w#h
 
 above/below - Используется, только если тип является названием цвета
 
-"absolute" was added in 2.5.\g
+Команда absolute добавлена в версии 2.5.\g
 
 purplecontrol\b#h
 
@@ -843,9 +843,9 @@ telesave¤()\r#h
 
 text¤(цвет,x,y,строки)\w#h
 
-Store a text box in memory with color, position and number of lines. Usually, the
-#position(type,above/below)¤position¤ command is used after the text command (and its lines of text), which\Lwl&Z
-will overwrite the coordinates given here, so these are usually left as 0.
+Сохраняет текстовую рамку с цветом, координатами и её количеством строк в памяти.
+Обычно команда ¤#position(тип,above/below)¤position¤ используется после текстовой команды (с её строками),\nLwl&Z
+которая переписывает данные координаты, так что обычно их приравнивают к нулю.
 
 цвет - cyan/player/blue/red/yellow/green/purple/gray/white/orange/transparent
        (голубой/игрок/синий/красный/жёлтый/зелёный/фиолетовый/серый/белый/
@@ -884,8 +884,9 @@ textbuttons¤()\w#h
 - {b_res} - Перезапуск
 - {b_esc} - Esc/меню
 
-In VVVVVV's font, curly braces show up as ö and Á, but they are actually curly\g
-braces, not the accented characters. (None of this is visible in-game, of course)\g
+В шрифте игры VVVVVV фигурные скобки отображаются как ö и Á, но на самом деле\g
+это фигурные скобки, а не символы с диакритическими знаками (в игре, разумеется,\g
+этого не видно).\g
 
 Эта команда была добавлена в версии 2.4.\g
 
@@ -911,7 +912,8 @@ textimage¤(изображение)\w#h
 
 textoutline¤(on/off/default)\w#h
 
-Turn the text outline for a text box on, off, or what the player's setting is
+Включить, выключить контур текста для текстового поля или установить значение,
+соответствующее настройкам игрока
 
 Данная команда была добавлена в версии 2.5.\g
 

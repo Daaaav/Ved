@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 03:02+0000\n"
-"PO-Revision-Date: 2026-06-16 02:01+0000\n"
+"PO-Revision-Date: 2026-11-21 21:11+0000\n"
 "Last-Translator: Dav999 <dav999@private.tolp.nl>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. If you're making a translation, feel free to set this to something like "Translation made by (you)".
 msgctxt "L.TRANSLATIONCREDIT"
@@ -58,7 +58,7 @@ msgstr "Unbekannter Objekttyp $1"
 
 msgctxt "L.WARPTOKENENT404"
 msgid "Warp token entity no longer exists!"
-msgstr "Teleporterobjekt existiert nicht mehr!"
+msgstr "Warp-Zeichen-Objekt existiert nicht mehr!"
 
 #. Command names are best left untranslated
 msgctxt "L.SPLITFAILED"
@@ -461,11 +461,11 @@ msgstr "Ein Skript, das dieses Skript lädt, wurde nicht erkannt. Diese Art von 
 
 msgctxt "L.INTSCRWARNING_BOXED"
 msgid "Direct script box/terminal reference!"
-msgstr "Direkte Skriptbox-/Terminalreferenz!"
+msgstr "Direkte Skript-Box-/Terminalreferenz!"
 
 msgctxt "L.INTSCRWARNING_BOXED_EXPL"
 msgid "There is a terminal or script box that loads this script directly. Activating that terminal or script box will probably not work as you might expect; this type of internal script needs to be loaded via a load script."
-msgstr "Es gibt ein Terminal oder ein Skriptfeld, das dieses Skript direkt lädt. Das Aktivieren dieses Terminal oder dieses Skriptfelds wird wahrscheinlich nicht wie erwartet funktionieren; diese Art von internem Skript muss über ein Ladeskript geladen werden."
+msgstr "Es gibt ein Terminal oder ein Skript-Box, das dieses Skript direkt lädt. Das Aktivieren dieses Terminal oder dieses Skript-Boxes wird wahrscheinlich nicht wie erwartet funktionieren; diese Art von internem Skript muss über ein Ladeskript geladen werden."
 
 msgctxt "L.INTSCRWARNING_NAME"
 msgid "Unsuitable script name!"
@@ -473,7 +473,7 @@ msgstr "Ungeeigneter Skriptname!"
 
 msgctxt "L.INTSCRWARNING_NAME_EXPL"
 msgid "The name of this script has a capital letter, a space, a parenthesis or a comma. This script can only be loaded directly from a terminal or script box."
-msgstr "Der Name dieses Skripts hat einen Großbuchstaben, ein Leerzeichen, eine Klammer oder ein Komma. Dieses Skript kann nur direkt von einem Terminal oder Skriptbox geladen werden."
+msgstr "Der Name dieses Skripts hat einen Großbuchstaben, ein Leerzeichen, eine Klammer oder ein Komma. Dieses Skript kann nur direkt von einem Terminal oder Skript-Box geladen werden."
 
 msgctxt "L.COLUMN"
 msgid "Column: "
@@ -747,7 +747,7 @@ msgstr "Raumplattformen"
 
 msgctxt "L.ROOMENEMIES"
 msgid "Room enemies"
-msgstr "Raumgegner"
+msgstr "Raumfeinde"
 
 msgctxt "L.OPTNAME"
 msgid "Name"
@@ -1183,7 +1183,7 @@ msgstr "Solide Tiles:"
 #. Stats screen
 msgctxt "L.AMOUNTSPIKES"
 msgid "Spikes:"
-msgstr "Spikes:"
+msgstr "Stacheln:"
 
 msgctxt "L.UNEXPECTEDSCRIPTLINE"
 msgid "Unexpected script line without script: $1"
@@ -1879,14 +1879,13 @@ msgstr ""
 "\n"
 "$1"
 
-#, fuzzy
 msgctxt "L.RENAME_FOLDER_FAIL"
 msgid ""
 "Unable to rename folder.\n"
 "\n"
 "$1"
 msgstr ""
-"Ordner kann nicht erstellt werden.\n"
+"Ordner kann nicht umbenannt werden.\n"
 "\n"
 "$1"
 
@@ -2218,9 +2217,21 @@ msgctxt "L.ALL_PLUGINS_NOPLUGINS"
 msgid "You do not have any plugins yet."
 msgstr "Du hast noch keine Plugins."
 
-msgctxt "L.PLUGIN_NOT_SUPPORTED"
-msgid "[This plugin is not supported because it requires Ved $1 or higher!]\\r"
-msgstr "[Dieses Plugin ist nicht unterstützt, da Ved $1 oder höher benötigt wird!]\\r"
+msgctxt "L.PLUGIN_NOT_SUPPORTED_TOO_NEW"
+msgid "This plugin is not supported because it requires Ved $1 or higher!"
+msgstr "Dieses Plugin ist nicht unterstützt, da Ved $1 oder höher benötigt wird!"
+
+msgctxt "L.PLUGIN_NOT_SUPPORTED_TOO_OLD"
+msgid ""
+"This plugin no longer works in Ved $1!\n"
+"Check if an update is available for it."
+msgstr ""
+"Dieses Plugin funktioniert in Ved $1 nicht mehr!\n"
+"Bitte überprüfe, ob ein Update dafür verfügbar ist."
+
+msgctxt "L.PLUGIN_NOT_SUPPORTED_DISABLED"
+msgid "This plugin is currently disabled."
+msgstr "Dieses Plugin ist derzeit deaktiviert."
 
 #. by Person
 msgctxt "L.PLUGIN_AUTHOR"
@@ -2264,7 +2275,7 @@ msgstr "Dieses Terminal wird direkt zum Skript zeigen."
 #. Explanation for "No"
 msgctxt "L.CREATE_LOAD_SCRIPT_EXPL_S_NO"
 msgid "This script box will directly point to the script."
-msgstr "Diese Skriptbox wird direkt zum Skript zeigen."
+msgstr "Diese Skript-Box wird direkt zum Skript zeigen."
 
 #. Explanation for "Run once"
 msgctxt "L.CREATE_LOAD_SCRIPT_TITLE_RUNONCE"
@@ -2279,7 +2290,7 @@ msgstr "Dieses Terminal wird zu einem neuen Ladeskript zeigen welches das echte 
 #. Explanation for "Run once"
 msgctxt "L.CREATE_LOAD_SCRIPT_EXPL_S_RUNONCE"
 msgid "This script box will point to a new load script, which loads the real script only once in a playthrough. Ved will choose an unused flag."
-msgstr "Diese Skriptbox wird zu einem neuen Ladeskript zeigen welches das echte Skript nur einmal lädt in einem Spieldurchlauf. Ved wird eine unbenutzte Flag wählen."
+msgstr "Diese Skript-Box wird zu einem neuen Ladeskript zeigen welches das echte Skript nur einmal lädt in einem Spieldurchlauf. Ved wird eine unbenutzte Flag wählen."
 
 #. Explanation for "Repeating"
 msgctxt "L.CREATE_LOAD_SCRIPT_TITLE_REPEATING"
@@ -2294,7 +2305,7 @@ msgstr "Dieses Terminal wird zu einem neuen Ladeskript zeigen, welches wiederhol
 #. Explanation for "Repeating"
 msgctxt "L.CREATE_LOAD_SCRIPT_EXPL_S_REPEATING"
 msgid "This script box will point to a new load script, which unconditionally loads the real script."
-msgstr "Diese Skriptbox wird zu einem neuen Ladeskript zeigen, welches wiederholend das echte Skript lädt."
+msgstr "Diese Skript-Box wird zu einem neuen Ladeskript zeigen, welches wiederholend das echte Skript lädt."
 
 msgctxt "L.CUSTOM_SIZED_BRUSH"
 msgid "Custom brush"
@@ -2431,239 +2442,289 @@ msgstr ""
 
 msgctxt "L.THEMES"
 msgid "Themes"
-msgstr ""
+msgstr "Designs"
 
-#, fuzzy
 msgctxt "L.THEMESTITLE"
 msgid "Theme settings"
-msgstr "Zwinge Skalierungseinstellungen"
+msgstr "Design-Einstellungen"
 
 msgctxt "L.ACTIVETHEMES"
 msgid "Active themes"
-msgstr ""
+msgstr "Aktive Designs"
 
 msgctxt "L.INACTIVETHEMES"
 msgid "Inactive themes"
-msgstr ""
+msgstr "Inaktive Designs"
 
 msgctxt "L.THEME_DEFAULT_NAME"
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 msgctxt "L.THEME_DEFAULT_DESC"
 msgid "Ved's default theme from Ved 2.0 onwards."
-msgstr ""
+msgstr "Das Standarddesign von Ved ab Version 2.0."
 
 msgctxt "L.THEME_CLASSIC_NAME"
 msgid "Classic"
-msgstr ""
+msgstr "Klassisch"
 
 msgctxt "L.THEME_CLASSIC_DESC"
 msgid "Ved's classic theme, that was used in versions 1.x.x."
-msgstr ""
+msgstr "Das klassische Design von Ved, das in den Versionen 1.x.x verwendet wurde."
 
-#, fuzzy
 msgctxt "L.THEME_VVVVVV_NAME"
 msgid "VVVVVV"
 msgstr "VVVVVV"
 
 msgctxt "L.THEME_VVVVVV_DESC"
 msgid "A theme which makes Ved look like VVVVVV's editor."
-msgstr ""
+msgstr "Ein Design, das Ved wie den Editor von VVVVVV aussehen lässt."
 
 msgctxt "L.SPECIALROOMNAMES_TITLE"
 msgid "Special roomnames"
-msgstr ""
+msgstr "Spezielle Raumnamen"
 
 #. Indicates the regular room name
 msgctxt "L.STANDARD_ROOMNAME"
 msgid "Standard roomname"
-msgstr ""
+msgstr "Standard-Raumname"
 
 #. There is a list of possible names for this room. The last name in that list will be used over earlier ones if its flag is set, otherwise the second-to-last, and so on
 msgctxt "L.HINT_LAST_ROOMNAME"
 msgid "Lower roomnames have priority."
-msgstr ""
+msgstr "Raumnamen mit niedrigerer Reihenfolge haben Vorrang."
 
 msgctxt "L.ADD_SPECIALROOMNAME"
 msgid "Add special roomname"
-msgstr ""
+msgstr "Speziellen Raumnamen hinzufügen"
 
-#, fuzzy
 msgctxt "L.SPECIALROOMNAME_STATIC"
 msgid "Static name"
-msgstr "Status"
+msgstr "Statischer Name"
 
 msgctxt "L.SPECIALROOMNAME_GLITCH"
 msgid "Glitch"
-msgstr ""
+msgstr "Störung"
 
 msgctxt "L.SPECIALROOMNAME_TRANSFORM"
 msgid "Animation/Transformation"
-msgstr ""
+msgstr "Animation/Transformation"
 
 #. Followed by a button, showing either a flag or the None string below
-#, fuzzy
 msgctxt "L.SPECIALROOMNAME_THIS_FLAG"
 msgid "Flag:"
-msgstr "Flags:"
+msgstr "Flag:"
 
 msgctxt "L.SPECIALROOMNAME_NO_FLAG"
 msgid "None (always active)"
-msgstr ""
+msgstr "Keines (immer aktiv)"
 
 #. Followed by input field
-#, fuzzy
 msgctxt "L.SPECIALROOMNAME_ROOMNAME"
 msgid "Roomname:"
-msgstr "Raumname"
+msgstr "Raumname:"
 
 #. Followed by input field. Like frames in an animation, but with text
 msgctxt "L.SPECIALROOMNAME_FRAME1"
 msgid "Frame 1:"
-msgstr ""
+msgstr "Frame 1:"
 
 #. Followed by input field. Like frames in an animation, but with text
 msgctxt "L.SPECIALROOMNAME_FRAME2"
 msgid "Frame 2:"
-msgstr ""
+msgstr "Frame 2:"
 
 #. Followed by multiline input field. Like frames in an animation, but with text
 msgctxt "L.SPECIALROOMNAME_FRAMES"
 msgid "Frames (one per line):"
-msgstr ""
+msgstr "Frames (einer pro Zeile):"
 
 #. Checkbox: this animation keeps repeating
 msgctxt "L.SPECIALROOMNAME_LOOP"
 msgid "Loop"
-msgstr ""
+msgstr "Wiederholend"
 
 msgctxt "L.FLAGS_SPECIALROOMNAME"
 msgid "Choose the flag that activates this special roomname"
-msgstr ""
+msgstr "Wähle das Flag aus, die diesen speziellen Raumnamen aktiviert"
 
-#, fuzzy
 msgctxt "L.SUREDELETESPECIALROOMNAME"
 msgid "Are you sure you want to delete this roomname?"
-msgstr "Bist du sicher dass du diese Notiz löschen möchtest?"
+msgstr "Bist du sicher dass du diesen Raumnamen löschen möchtest?"
 
 #. List of installed plugins
 msgctxt "L.PLUGINS_INSTALLED"
 msgid "Installed"
-msgstr ""
+msgstr "Installiert"
 
 #. List of not installed plugins, available to install
 msgctxt "L.PLUGINS_AVAILABLE"
 msgid "Available"
-msgstr ""
+msgstr "Verfügbar"
 
 #. Info about the installed version of this plugin
 msgctxt "L.PLUGININFO_INSTALLED_HEADER"
 msgid "== Installed =="
-msgstr ""
+msgstr "== Installiert =="
 
 #. Info about the version of this plugin available from online
 msgctxt "L.PLUGININFO_AVAILABLE_HEADER"
 msgid "== Online =="
-msgstr ""
+msgstr "== Online =="
 
 #. Shows a version number
-#, fuzzy
 msgctxt "L.VERSION_IS"
 msgid "Version: $1"
-msgstr "Ved-Version:"
+msgstr "Version: $1"
 
 #. Shows a date and time
 msgctxt "L.INSTALLED_ON"
 msgid "Installed on: $1"
-msgstr ""
+msgstr "Installiert am: $1"
 
 #. Shows a date and time
 msgctxt "L.LAST_UPDATED"
 msgid "Last updated: $1"
-msgstr ""
+msgstr "Zuletzt aktualisiert: $1"
 
 #. File size. Shows something like: 100 MB
-#, fuzzy
 msgctxt "L.FILE_SIZE"
 msgid "Size: $1"
-msgstr "Größe"
+msgstr "Größe: $1"
 
-#, fuzzy
 msgctxt "L.PLUGIN_NOT_INSTALLED"
 msgid "You don't have this plugin installed."
-msgstr "Du hast noch keine Plugins."
+msgstr "Dieses Plugin ist bei dir nicht installiert."
 
 msgctxt "L.PLUGIN_NOT_AVAILABLE"
 msgid "This plugin is not available online."
-msgstr ""
+msgstr "Dieses Plugin ist online nicht verfügbar."
 
 msgctxt "L.PLUGIN_NOT_DOWNLOADABLE"
 msgid "This plugin does not have a download available for your version of Ved."
-msgstr ""
+msgstr "Für deine Version von Ved steht kein Download dieses Plugins zur Verfügung."
 
 msgctxt "L.UPDATE"
 msgid "Update"
-msgstr ""
+msgstr "Aktualisieren"
 
 msgctxt "L.UPDATENOW"
 msgid "Update now"
-msgstr ""
+msgstr "Jetzt aktualisieren"
 
 msgctxt "L.INSTALL"
 msgid "Install"
-msgstr ""
+msgstr "Installieren"
 
 #. See information about something
-#, fuzzy
 msgctxt "L.INFO"
 msgid "Information"
-msgstr "Rendererinformationen:"
+msgstr "Informationen"
+
+msgctxt "L.ENABLE"
+msgid "Enable"
+msgstr "Aktivieren"
+
+msgctxt "L.DISABLE"
+msgid "Disable"
+msgstr "Deaktivieren"
+
+msgctxt "L.DISABLE_PLUGIN_SYSTEM"
+msgid "Disable plugin system"
+msgstr "Plugin-System deaktivieren"
+
+msgctxt "L.ENABLE_PLUGIN_SYSTEM"
+msgid "Enable plugin system"
+msgstr "Plugin-System aktivieren"
+
+msgctxt "L.PLUGIN_SYSTEM_DISABLED"
+msgid "The plugin system is currently disabled - no plugins have been loaded."
+msgstr "Das Plugin-System ist derzeit deaktiviert – es ist kein einziges Plugin geladen."
+
+#. as standard = with standard functionality
+msgctxt "L.CONFIRM_DISABLE_PLUGIN_SYSTEM"
+msgid ""
+"As long as the plugin system is disabled, Ved will work as standard (without any plugins.)\n"
+"\n"
+"You will not lose your plugins and nothing will be reset.\n"
+"\n"
+"Do you want to turn off the plugin system?"
+msgstr ""
+"Solange das Plugin-System deaktiviert ist, funktioniert Ved standardmäßig (ohne Plugins).\n"
+"\n"
+"Deine Plugins gehen nicht verloren und es wird nichts zurückgesetzt.\n"
+"\n"
+"Möchtest du das Plugin-System deaktivieren?"
 
 msgctxt "L.CONFIRM_INSTALL_PLUGIN"
 msgid "Install this plugin?"
-msgstr ""
+msgstr "Dieses Plugin installieren?"
 
 msgctxt "L.CONFIRM_UPDATE_PLUGIN"
 msgid "Update this plugin?"
-msgstr ""
+msgstr "Dieses Plugin aktualisieren?"
 
 msgctxt "L.CONFIRM_DELETE_PLUGIN"
 msgid "Remove this plugin?"
-msgstr ""
+msgstr "Dieses Plugin löschen?"
 
 msgctxt "L.NOTE_SAFE_PLUGINS"
 msgid "Note that it's not guaranteed that all plugins are safe."
-msgstr ""
+msgstr "Bitte beachte, dass es keine Garantie dafür gibt, dass alle Plugins sicher sind."
 
 msgctxt "L.NOTE_RESTART_VED_DELETE"
 msgid "Note that you'll need to restart Ved to see the plugin stop working."
-msgstr ""
+msgstr "Bitte beachte, dass du Ved neu starten musst, bevor das Plugin nicht mehr funktioniert."
 
 msgctxt "L.DONE_INSTALLING_PLUGIN"
 msgid "Done! Restart Ved to see the new plugin working."
-msgstr ""
+msgstr "Fertig! Starte Ved neu, um das neue Plugin in Aktion zu sehen."
+
+msgctxt "L.DONE_ENABLING_PLUGIN"
+msgid "Plugin enabled! Restart Ved to see it working."
+msgstr "Plugin aktiviert! Starte Ved neu, um es in Aktion zu sehen."
+
+msgctxt "L.DONE_DISABLING_PLUGIN"
+msgid "Plugin disabled! Restart Ved to see it stop working."
+msgstr "Plugin deaktiviert! Starte Ved neu, damit es nicht mehr funktioniert."
+
+msgctxt "L.DONE_ENABLING_PLUGIN_SYSTEM"
+msgid "Plugin system enabled! Restart Ved to see your plugins working."
+msgstr "Plugin-System aktiviert! Starte Ved neu, damit deine Plugins funktionieren."
+
+msgctxt "L.DONE_DISABLING_PLUGIN_SYSTEM"
+msgid "Plugin system disabled! Restart Ved to see your plugins stop working."
+msgstr "Plugin-System deaktiviert! Starte Ved neu, damit deine Plugins nicht mehr funktionieren."
 
 msgctxt "L.RESTART_NEEDED"
 msgid "Restart needed!"
-msgstr ""
+msgstr "Neustart erforderlich!"
 
 msgctxt "L.CANNOT_DELETE_FOLDER_PLUGIN"
 msgid "This plugin is a folder, please remove it manually."
-msgstr ""
+msgstr "Dieses Plugin ist ein Ordner, es kann nur manuell gelöscht werden."
 
-#, fuzzy
+msgctxt "L.DELETE_FILE_ERROR"
+msgid ""
+"Could not delete the file $1.\n"
+"\n"
+"Please try removing it manually."
+msgstr ""
+"Konnte die Datei $1 nicht löschen.\n"
+"\n"
+"Versuche es manuell."
+
 msgctxt "L.DOWNLOAD_REQUIRES_BETTER_LOVE"
 msgid "Downloading packages requires LÖVE 11.0 or higher."
-msgstr "LÖVE $1 oder höher ist erforderlich, um eine ZIP-Datei zu erstellen"
+msgstr "LÖVE 11.0 oder höher ist erforderlich, um Pakete herunterzuladen."
 
 msgctxt "L.DOWNLOAD_FAIL_GET"
 msgid "Download failed."
-msgstr ""
+msgstr "Herunterladen fehlgeschlagen."
 
 msgctxt "L.DOWNLOAD_FAIL_VERIFY"
 msgid "The downloaded package isn't correct. It may have changed from the expected version."
-msgstr ""
+msgstr "Das heruntergeladene Paket ist nicht korrekt. Möglicherweise weicht es von der erwarteten Version ab."
 
 msgctxt "L_PLU.NUMUNSUPPORTEDPLUGINS"
 msgid "You have $1 plugin that is not supported in this version."
@@ -2747,7 +2808,7 @@ msgstr "Hintergrund"
 
 msgctxt "toolnames.3"
 msgid "Spike"
-msgstr "Spike"
+msgstr "Stachel"
 
 msgctxt "toolnames.4"
 msgid "Trinket"
@@ -2763,7 +2824,7 @@ msgstr "Verschwindende Plattform"
 
 msgctxt "toolnames.7"
 msgid "Conveyor"
-msgstr "Conveyor"
+msgstr "Förderband"
 
 msgctxt "toolnames.8"
 msgid "Moving platform"
@@ -2771,11 +2832,11 @@ msgstr "Bewegliche Plattform"
 
 msgctxt "toolnames.9"
 msgid "Enemy"
-msgstr "Gegner"
+msgstr "Feind"
 
 msgctxt "toolnames.10"
 msgid "Gravity line"
-msgstr "Schwerkraftlinie"
+msgstr "Grav-Linie"
 
 msgctxt "toolnames.11"
 msgid "Roomtext"
@@ -2787,15 +2848,15 @@ msgstr "Terminal"
 
 msgctxt "toolnames.13"
 msgid "Script box"
-msgstr "Skriptbox"
+msgstr "Skript-Box"
 
 msgctxt "toolnames.14"
 msgid "Warp token"
-msgstr "Teleporter"
+msgstr "Warp-Zeichen"
 
 msgctxt "toolnames.15"
 msgid "Warp line"
-msgstr "Teleportationslinie"
+msgstr "Warp-Linie"
 
 msgctxt "toolnames.16"
 msgid "Crewmate"
