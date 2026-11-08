@@ -564,7 +564,7 @@ function plugin_help_action(article, pressed)
 					plugin.status = "missing"
 					plugin.status_pending = true
 				else
-					dialog.create(L.COORDS_OUT_OF_RANGE)
+					dialog.create(langkeys(L.DELETE_FILE_ERROR, {filename}))
 				end
 			end
 		)

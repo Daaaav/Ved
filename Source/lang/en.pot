@@ -2552,6 +2552,13 @@ msgctxt "L.CANNOT_DELETE_FOLDER_PLUGIN"
 msgid "This plugin is a folder, please remove it manually."
 msgstr ""
 
+msgctxt "L.DELETE_FILE_ERROR"
+msgid ""
+"Could not delete the file $1.\n"
+"\n"
+"Please try removing it manually."
+msgstr ""
+
 msgctxt "L.DOWNLOAD_REQUIRES_BETTER_LOVE"
 msgid "Downloading packages requires LÖVE 11.0 or higher."
 msgstr ""
