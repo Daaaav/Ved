@@ -177,10 +177,24 @@ Faras la specifitan skipanon akompananto.
 
 x - 0 (neniu) aŭ 6/7/8/9/10/11
 
+createactivity¤(x,y,w,h,script,id)\w#h
+
+Creates an activity zone.
+
+id - Optional, defaults to 35
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
+
 createactivityzone¤(koloro)\b#h
 
 Kreas agadan zonon ĉe la specifita skipano (aŭ ĉe la ludanto, se la skipano
 ne ekzistas) kiu diras "Premu AGBUTONON por paroli al (skipano)"
+
+createcollision¤(x,y,w,h)\w#h
+
+Creates a collision block (an invisible wall).
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
 
 createcrewman¤(x,y,koloro,humoro,ai1,ai2)\w#h
 
@@ -190,6 +204,20 @@ humoro - 0 por feliĉa, 1 por malfeliĉa
 ai1 - followplayer/followpurple/followyellow/followred/followgreen/followblue/
 faceplayer/panic/faceleft/faceright/followposition,ai2
 ai2 - deviga se followposition estas uzata por ai1
+
+createdamage¤(x,y,w,h)\w#h
+
+Creates a damage block (an invisible wall that kills the player).
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
+
+createdirectional¤(x,y,w,h,dir)\w#h
+
+Creates a "directional" block (an invisible wall that works like a one-way tile).
+
+dir - 0: up, 1: down, 2: left, 3: right
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
 
 createentity¤(x,y,e,meta,meta,p1,p2,p3,p4)\o#h
 
@@ -207,6 +235,24 @@ skipano baziĝas de la ludstato de nivela kompletiĝo.
 createrescuedcrew¤()\b#h
 
 Kreas ĉiujn savitajn skipanojn
+
+createsafe¤(x,y,w,h)\w#h
+
+Creates a "safe" block (an invisible wall that enemies bounce off of).
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
+
+createscript¤(x,y,w,h,script)\w#h
+
+Creates a script box.
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
+
+createtrigger¤(x,y,w,h,gamestate)\w#h
+
+Creates a gamestate trigger.
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
 
 customifflag¤(n,skripto)\w#h
 
@@ -647,6 +693,16 @@ Montras la agnoskojn.
 2.2 KAJ SUBE: Tio ĉi detruas viajn konservitajn datumojn
 post la fino de la agnoskoj!
 
+savewarpdir¤(x,y)\w#h
+
+Saves the curent warp background for the given room to the save file (set with
+#warpdir(x,y,dir)¤warpdir¤)\Lwl&Z
+
+x - Ĉambra x-koordinato, ekde 1
+y - Ĉambra y-koordinato, ekde 1
+
+Undoing this is done through ¤#unsavewarpdir(x,y)¤unsavewarpdir¤. This command was added in 2.5.\gLwl&Zg
+
 setactivitycolour¤(color)\w#h
 
 Change the color of the next activity zone that gets spawned.
@@ -893,6 +949,16 @@ undovvvvvvman¤()\w#h
 
 Resets the player's hitbox to the normal size, sets their color to 0, and sets
 their X position to 100.
+
+unsavewarpdir¤(x,y)\w#h
+
+If the room's warp background was previously saved by ¤#savewarpdir(x,y)¤savewarpdir¤, this makes the\nLwl&Z
+room's warp background no longer persist in the save file
+
+x - Ĉambra x-koordinato, ekde 1
+y - Ĉambra y-koordinato, ekde 1
+
+Ĉi tiu komando aldoniĝis en 2.5.\g
 
 untilbars¤()\w#h
 

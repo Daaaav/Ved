@@ -181,11 +181,25 @@ Menjadikan crewmate yang ditentukan sebagai pendamping.
 
 x - 0 (tidak ada) atau 6/7/8/9/10/11
 
+createactivity¤(x,y,w,h,script,id)\w#h
+
+Creates an activity zone.
+
+id - Optional, defaults to 35
+
+Perintah ini ditambahkan di 2.5.\g
+
 createactivityzone¤(warna)\b#h
 
 Membuat zona aktivitas di crewmate yang ditentukan (atau pemain, jika crewmate
 tidak ada) yang mengatakan "Press ACTION to talk to (crewmate)/
 Tekan ACTION untuk berbicara dengan (crewmate)"
+
+createcollision¤(x,y,w,h)\w#h
+
+Creates a collision block (an invisible wall).
+
+Perintah ini ditambahkan di 2.5.\g
 
 createcrewman¤(x,y,warna,suasana,ai1,ai2)\w#h
 
@@ -195,6 +209,20 @@ suasana - 0 untuk bahagia, 1 untuk sedih
 ai1 - followplayer/followpurple/followyellow/followred/followgreen/followblue/
 faceplayer/panic/faceleft/faceright/followposition,ai2
 ai2 - diperlukan jika followposition digunakan untuk ai1
+
+createdamage¤(x,y,w,h)\w#h
+
+Creates a damage block (an invisible wall that kills the player).
+
+Perintah ini ditambahkan di 2.5.\g
+
+createdirectional¤(x,y,w,h,dir)\w#h
+
+Creates a "directional" block (an invisible wall that works like a one-way tile).
+
+dir - 0: up, 1: down, 2: left, 3: right
+
+Perintah ini ditambahkan di 2.5.\g
 
 createentity¤(x,y,e,meta,meta,p1,p2,p3,p4)\o#h
 
@@ -213,6 +241,24 @@ Complete.
 createrescuedcrew¤()\b#h
 
 Membuat semua rekan crewmate yang diselamatkan
+
+createsafe¤(x,y,w,h)\w#h
+
+Creates a "safe" block (an invisible wall that enemies bounce off of).
+
+Perintah ini ditambahkan di 2.5.\g
+
+createscript¤(x,y,w,h,script)\w#h
+
+Creates a script box.
+
+Perintah ini ditambahkan di 2.5.\g
+
+createtrigger¤(x,y,w,h,gamestate)\w#h
+
+Creates a gamestate trigger.
+
+Perintah ini ditambahkan di 2.5.\g
 
 customifflag¤(n,skrip)\w#h
 
@@ -657,6 +703,16 @@ Membuat kredit bergulir.
 
 2.2 DAN DI BAWAH: Ini menghancurkan simpanan Anda setelah kredit selesai!
 
+savewarpdir¤(x,y)\w#h
+
+Saves the curent warp background for the given room to the save file (set with
+#warpdir(x,y,dir)¤warpdir¤)\Lwl&Z
+
+x - Ruang x koordinat, mulai dari 1
+y - Ruang y koordinat, mulai dari 1
+
+Undoing this is done through ¤#unsavewarpdir(x,y)¤unsavewarpdir¤. This command was added in 2.5.\gLwl&Zg
+
 setactivitycolour¤(warna)\w#h
 
 Ubah warna zona aktivitas berikutnya yang muncul.
@@ -906,6 +962,16 @@ undovvvvvvman¤()\w#h
 
 Menyetel ulang hitbox pemain ke ukuran normal, menyetel warnanya ke 0, dan
 menyetel posisi X ke 100.
+
+unsavewarpdir¤(x,y)\w#h
+
+If the room's warp background was previously saved by ¤#savewarpdir(x,y)¤savewarpdir¤, this makes the\nLwl&Z
+room's warp background no longer persist in the save file
+
+x - Ruang x koordinat, mulai dari 1
+y - Ruang y koordinat, mulai dari 1
+
+Perintah ini ditambahkan di 2.5.\g
 
 untilbars¤()\w#h
 

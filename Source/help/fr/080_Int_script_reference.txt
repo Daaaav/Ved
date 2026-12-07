@@ -192,10 +192,24 @@ Force l'équipier spécifié en tant que compagnon.
 
 x - 0 (aucun) ou 6/7/8/9/10/11
 
+createactivity¤(x,y,w,h,script,id)\w#h
+
+Creates an activity zone.
+
+id - Optional, defaults to 35
+
+Cette commande a été ajoutée dans la 2.5.\g
+
 createactivityzone¤(couleur)\b#h
 
 Créée une zone d'activité à l'équipier spécifié (ou au joueur, si l'équipier
 n'existe pas) qui dit "Press ACTION to talk to (crewmate)"
+
+createcollision¤(x,y,w,h)\w#h
+
+Creates a collision block (an invisible wall).
+
+Cette commande a été ajoutée dans la 2.5.\g
 
 createcrewman¤(x,y,couleur,humeur,ia1,ia2)\w#h
 
@@ -205,6 +219,20 @@ humeur - 0 pour heureux, 1 pour triste
 ia1 - followplayer/followpurple/followyellow/followred/followgreen/followblue
 faceplayer/panic/faceleft/faceright/followposition,ia2
 ia2 - Position X requise si followposition est utilisé pour ia1
+
+createdamage¤(x,y,w,h)\w#h
+
+Creates a damage block (an invisible wall that kills the player).
+
+Cette commande a été ajoutée dans la 2.5.\g
+
+createdirectional¤(x,y,w,h,dir)\w#h
+
+Creates a "directional" block (an invisible wall that works like a one-way tile).
+
+dir - 0: up, 1: down, 2: left, 3: right
+
+Cette commande a été ajoutée dans la 2.5.\g
 
 createentity¤(x,y,e,meta,meta,p1,p2,p3,p4)\o#h
 
@@ -222,6 +250,24 @@ Créée le dernier équipier secouru à la position fixe ¤(200,153)¤. Le derni
 createrescuedcrew¤()\b#h
 
 Créée tous les équipiers secourus
+
+createsafe¤(x,y,w,h)\w#h
+
+Creates a "safe" block (an invisible wall that enemies bounce off of).
+
+Cette commande a été ajoutée dans la 2.5.\g
+
+createscript¤(x,y,w,h,script)\w#h
+
+Creates a script box.
+
+Cette commande a été ajoutée dans la 2.5.\g
+
+createtrigger¤(x,y,w,h,gamestate)\w#h
+
+Creates a gamestate trigger.
+
+Cette commande a été ajoutée dans la 2.5.\g
 
 customifflag¤(n,script)\w#h
 
@@ -684,6 +730,16 @@ Affiche les crédits de fin.
 2.2 ET ANTÉRIEUR: Cette commande détruit votre sauvegarde après
 que les crédits de fin soient finis!
 
+savewarpdir¤(x,y)\w#h
+
+Saves the curent warp background for the given room to the save file (set with
+#warpdir(x,y,dir)¤warpdir¤)\Lwl&Z
+
+x - Coordonnée x de la salle, commence à 1
+y - Coordonnée y de la salle, commence à 1
+
+Undoing this is done through ¤#unsavewarpdir(x,y)¤unsavewarpdir¤. This command was added in 2.5.\gLwl&Zg
+
 setactivitycolour¤(couleur)\w#h
 
 Change la couleur de la prochaine zone d'activité qui apparaît.
@@ -941,6 +997,16 @@ undovvvvvvman¤()\w#h
 
 Réinitialise la taille de la boîte de collision du joueur, change sa couleur à 0,
 et change sa position X à 100.
+
+unsavewarpdir¤(x,y)\w#h
+
+If the room's warp background was previously saved by ¤#savewarpdir(x,y)¤savewarpdir¤, this makes the\nLwl&Z
+room's warp background no longer persist in the save file
+
+x - Coordonnée x de la salle, commence à 1
+y - Coordonnée y de la salle, commence à 1
+
+Cette commande a été ajoutée dans la 2.5.\g
 
 untilbars¤()\w#h
 

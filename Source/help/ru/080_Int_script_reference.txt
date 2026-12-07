@@ -203,10 +203,24 @@ companion¤(x)\b#h
 
 x - 0 (ничего) или 6/7/8/9/10/11
 
+createactivity¤(x,y,w,h,script,id)\w#h
+
+Creates an activity zone.
+
+id - Optional, defaults to 35
+
+Данная команда была добавлена в версии 2.5.\g
+
 createactivityzone¤(цвет)\b#h
 
 Создаёт зону активности у указанного члена экипажа (или игрока, если члена
 экипажа не существует) с текстом "Press ACTION to talk to (член экипажа)"
+
+createcollision¤(x,y,w,h)\w#h
+
+Creates a collision block (an invisible wall).
+
+Данная команда была добавлена в версии 2.5.\g
 
 createcrewman¤(x,y,цвет,настроение,ai1,ai2)\w#h
 
@@ -223,6 +237,20 @@ faceplayerpanic/faceleft/faceright/followposition,ai2
 
 
 ai2 - необходим, если в ai1 использовано followposition
+
+createdamage¤(x,y,w,h)\w#h
+
+Creates a damage block (an invisible wall that kills the player).
+
+Данная команда была добавлена в версии 2.5.\g
+
+createdirectional¤(x,y,w,h,dir)\w#h
+
+Creates a "directional" block (an invisible wall that works like a one-way tile).
+
+dir - 0: up, 1: down, 2: left, 3: right
+
+Данная команда была добавлена в версии 2.5.\g
 
 createentity¤(x,y,e,мета,мета,p1,p2,p3,p4)\o#h
 
@@ -241,6 +269,24 @@ createlastrescued¤()\b#h
 createrescuedcrew¤()\b#h
 
 Создаёт всех спасённых членов команды
+
+createsafe¤(x,y,w,h)\w#h
+
+Creates a "safe" block (an invisible wall that enemies bounce off of).
+
+Данная команда была добавлена в версии 2.5.\g
+
+createscript¤(x,y,w,h,script)\w#h
+
+Creates a script box.
+
+Данная команда была добавлена в версии 2.5.\g
+
+createtrigger¤(x,y,w,h,gamestate)\w#h
+
+Creates a gamestate trigger.
+
+Данная команда была добавлена в версии 2.5.\g
 
 customifflag¤(флаг,скрипт)\w#h
 
@@ -693,6 +739,16 @@ rollcredits¤()\r#h
 
 2.2 И НИЖЕ: Удаляет файл сохранения после окончания титров!
 
+savewarpdir¤(x,y)\w#h
+
+Saves the curent warp background for the given room to the save file (set with
+#warpdir(x,y,dir)¤warpdir¤)\Lwl&Z
+
+x - X-координата комнаты, начинающаяся с 1
+y - Y-координата комнаты, начинающаяся с 1
+
+Undoing this is done through ¤#unsavewarpdir(x,y)¤unsavewarpdir¤. This command was added in 2.5.\gLwl&Zg
+
 setactivitycolour¤(цвет)\w#h
 
 Меняет цвет следующей создаваемой зоны активности.
@@ -949,6 +1005,16 @@ undovvvvvvman¤()\w#h
 
 Сбрасывает хитбокс игрока до нормального размера, устанавливает значение его
 цвета на 0 и задаёт положение по оси X в значение 100.
+
+unsavewarpdir¤(x,y)\w#h
+
+If the room's warp background was previously saved by ¤#savewarpdir(x,y)¤savewarpdir¤, this makes the\nLwl&Z
+room's warp background no longer persist in the save file
+
+x - X-координата комнаты, начинающаяся с 1
+y - Y-координата комнаты, начинающаяся с 1
+
+Данная команда была добавлена в версии 2.5.\g
 
 untilbars¤()\w#h
 

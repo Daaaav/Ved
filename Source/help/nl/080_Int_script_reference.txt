@@ -188,10 +188,24 @@ Laat het opgegeven bemanningslid de speler volgen.
 
 x - 0 (geen) of 6/7/8/9/10/11
 
+createactivity¤(x,y,w,h,script,id)\w#h
+
+Creates an activity zone.
+
+id - Optional, defaults to 35
+
+Dit commando is toegevoegd in 2.5.\g
+
 createactivityzone¤(kleur)\b#h
 
 Maakt een activiteitszone bij het gegeven bemanningslid (of de speler, als het
 bemanningslid niet bestaat) met de tekst "Press ACTION to talk to (bemanningslid)"
+
+createcollision¤(x,y,w,h)\w#h
+
+Creates a collision block (an invisible wall).
+
+Dit commando is toegevoegd in 2.5.\g
 
 createcrewman¤(x,y,kleur,stemming,ai1,ai2)\w#h
 
@@ -201,6 +215,20 @@ stemming - 0 voor blij, 1 voor verdrietig
 ai1 - followplayer/followpurple/followyellow/followred/followgreen/followblue/
 faceplayer/panic/faceleft/faceright/followposition,ai2
 ai2 - nodig als followposition gebruikt wordt voor ai1
+
+createdamage¤(x,y,w,h)\w#h
+
+Creates a damage block (an invisible wall that kills the player).
+
+Dit commando is toegevoegd in 2.5.\g
+
+createdirectional¤(x,y,w,h,dir)\w#h
+
+Creates a "directional" block (an invisible wall that works like a one-way tile).
+
+dir - 0: up, 1: down, 2: left, 3: right
+
+Dit commando is toegevoegd in 2.5.\g
 
 createentity¤(x,y,e,meta,meta,p1,p2,p3,p4)\o#h
 
@@ -218,6 +246,24 @@ geredde bemanningslid is gebaseerd op de Level Complete-gamestate.
 createrescuedcrew¤()\b#h
 
 Maakt alle geredde bemanningsleden
+
+createsafe¤(x,y,w,h)\w#h
+
+Creates a "safe" block (an invisible wall that enemies bounce off of).
+
+Dit commando is toegevoegd in 2.5.\g
+
+createscript¤(x,y,w,h,script)\w#h
+
+Creates a script box.
+
+Dit commando is toegevoegd in 2.5.\g
+
+createtrigger¤(x,y,w,h,gamestate)\w#h
+
+Creates a gamestate trigger.
+
+Dit commando is toegevoegd in 2.5.\g
 
 customifflag¤(n,script)\w#h
 
@@ -664,6 +710,16 @@ Laat de credits rollen.
 
 2.2 EN LAGER: Het vernietigt je opgeslagen data nadat de credits afgelopen zijn!
 
+savewarpdir¤(x,y)\w#h
+
+Saves the curent warp background for the given room to the save file (set with
+#warpdir(x,y,dir)¤warpdir¤)\Lwl&Z
+
+x - x-coördinaat van kamer, beginnend bij 1
+y - y-coördinaat van kamer, beginnend bij 1
+
+Undoing this is done through ¤#unsavewarpdir(x,y)¤unsavewarpdir¤. This command was added in 2.5.\gLwl&Zg
+
 setactivitycolour¤(kleur)\w#h
 
 Verander de kleur van de volgende activiteitszone die gemaakt wordt.
@@ -917,6 +973,16 @@ undovvvvvvman¤()\w#h
 
 Herstelt de hitbox van de speler naar de normale grootte, zet de kleur op 0, en
 zet de X-positie op 100.
+
+unsavewarpdir¤(x,y)\w#h
+
+If the room's warp background was previously saved by ¤#savewarpdir(x,y)¤savewarpdir¤, this makes the\nLwl&Z
+room's warp background no longer persist in the save file
+
+x - x-coördinaat van kamer, beginnend bij 1
+y - y-coördinaat van kamer, beginnend bij 1
+
+Dit commando is toegevoegd in 2.5.\g
 
 untilbars¤()\w#h
 
