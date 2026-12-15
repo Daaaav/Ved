@@ -21,6 +21,17 @@ if intermediate_version then
 	commitversion = anythingbutnil0((love.filesystem.read("commitversion")))
 end
 
+-- The plugin support version is based on the regular version number,
+-- but as one integer, used in plugin_state.xml.
+-- It does not necessarily have to increase with a new version of Ved.
+-- (Ved 2.1 can use the same number as 2.0 if 2.1 is only a minor update that won't break any plugins.)
+-- If this number is increased, it will auto-disable the plugin system for everyone
+-- and people have to get new versions of their plugins.
+-- 10000 represents a 1.x, 100 represents a x.1 (1000 is x.10),
+-- and the last 00-99 can be used for pre-versions. But order them BEFORE the final version!
+-- So 20400 represents 2.4, 20406 represents 2.5-pre06.
+plugin_support_version = 20000
+
 thismdeversion = 3
 
 unsupportedplugins = 0

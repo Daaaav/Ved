@@ -449,7 +449,7 @@ return function()
 
 	if not secondlevel then
 		rbutton(L.VEDOPTIONS, 0, 40)
-		rbutton(L.PLUGINS, 1, 40, nil, nil, unsupportedplugins > 0)
+		rbutton(L.PLUGINS, 1, 40, nil, nil, unsupportedplugins > 0 or not plugin_system_is_enabled())
 		rbutton(L.LANGUAGE, 2, 40)
 		rbutton(L.SENDFEEDBACK, 6, 40, false, 20)
 		if updatecheck.notes_available then

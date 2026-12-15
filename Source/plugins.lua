@@ -71,8 +71,92 @@ plugin_uis = {
 }
 ]]
 
+local vedxml = require("vedxml")
+local plugin_state = {
+	xml = nil,
+	enabled_for = plugin_support_version,
+	startup_enabled_for = plugin_support_version,
+	system_status_pending = false,
+	disabled_plugins = {}
+}
+
+local function save_state_file()
+	local xml = plugin_state.xml
+	xml:set_text(xml:find(nil, "enabled_for"), plugin_state.enabled_for)
+	local xdisabled = xml:find(nil, "disabled_plugins")
+	xml:clear_open(xdisabled)
+	for k,v in pairs(plugin_state.disabled_plugins) do
+		xml:set_text(xml:add_element_in_last(xdisabled, "item"), k)
+	end
+	love.filesystem.write("plugin_state.xml", xml:export())
+end
+
+local function load_state_file()
+	local xml
+	if not love.filesystem.exists("plugin_state.xml") then
+		xml = vedxml.VedXML:new{root="plugin_state", indent="\t"}
+		xml:add_element_in_last(nil, "enabled_for")
+		xml:open_selfclosing_tag(xml:add_element_in_last(nil, "disabled_plugins"))
+		plugin_state.xml = xml
+		save_state_file()
+	else
+		xml = vedxml.VedXML:new{
+			string=(love.filesystem.read("plugin_state.xml")),
+			root="plugin_state",
+			indent="\t"
+		}
+		plugin_state.xml = xml
+	end
+	plugin_state.enabled_for = tonumber(xml:get_text(xml:find(nil, "enabled_for")))
+	plugin_state.startup_enabled_for = plugin_state.enabled_for
+	plugin_state.disabled_plugins = {}
+	local xdisabled = xml:find(nil, "disabled_plugins")
+	for xitem in xml:each_child_element(xdisabled, "item") do
+		plugin_state.disabled_plugins[xml:get_text(xitem)] = true
+	end
+end
+
+function plugin_system_is_enabled(changeable)
+	local enabled_for = plugin_state.startup_enabled_for
+	if changeable then
+		enabled_for = plugin_state.enabled_for
+	end
+	return enabled_for >= plugin_support_version
+end
+
+function plugin_system_status_is_pending()
+	return plugin_state.system_status_pending
+end
+
+function plugin_id_is_enabled(id)
+	return not plugin_state.disabled_plugins[id]
+end
+
+function plugin_system_set_enabled(enable)
+	-- In this case, enable is a simple bool (not the version number)
+	plugin_state.enabled_for = enable and plugin_support_version or 0
+	plugin_state.system_status_pending = true
+	save_state_file()
+end
+
+function plugin_id_set_enabled(id, enable)
+	if id == nil then
+		cons("Cannot set plugin with ID nil enabled/disabled!")
+		return
+	end
+
+	if enable then
+		plugin_state.disabled_plugins[id] = nil
+	else
+		plugin_state.disabled_plugins[id] = true
+	end
+	save_state_file()
+end
+
 function loadplugins()
 	cons("--Loading plugins...")
+
+	load_state_file()
 
 	plugins = {}
 	plugins_id_to_key = {}
@@ -126,7 +210,7 @@ function loadplugins()
 					plugins[pluginname] = {}
 					-- Some defaults
 					plugins[pluginname].info = {
-						id = pluginname,
+						id = nil,
 						shortname = pluginname:sub(1,21),
 						longname = pluginname,
 						author = "Unknown",
@@ -138,7 +222,13 @@ function loadplugins()
 						overrideinfo = false,
 
 						-- Not specified by the plugin developer.
-						supported = true,
+						-- Possible unsupported reasons:
+						-- - "too_new" (the plugin requires too new Ved)
+						-- - "too_old" (the plugin no longer works in this Ved)
+						-- - "disabled" (this plugin is disabled)
+						-- - "system_disabled" (no other reason than the whole plugin system is disabled)
+						supported = false,
+						unsupported_reason = nil,
 						failededits = 0,
 						internal_pluginpath = pluginpath,
 						filename = plugin_package_filename,
@@ -166,21 +256,45 @@ function loadplugins()
 						infofile(plugins[pluginname].info)
 					end
 
-					plugins_id_to_key[plugins[pluginname].info.id] = pluginname
+					if plugins[pluginname].info.id ~= nil then
+						plugins_id_to_key[plugins[pluginname].info.id] = pluginname
+					end
 
-					-- Is this plugin supported?
+					-- Is this plugin supported? Let's decrement this once we know it is.
+					unsupportedplugins = unsupportedplugins + 1
 					local pver1, pver2 = plugins[pluginname].info.minimumved:match("^([0-9]+)%.([0-9]+)$")
+
+					-- First do all the checks that people need to know about while the plugin system is disabled,
+					-- then lastly check if the plugin system is disabled.
 					if (
-						plugins[pluginname].info.minimumved:sub(1,1) == "a" or
-						plugins[pluginname].info.minimumved:sub(1,1) == "b" or
-						plugins[pluginname].info.minimumved:sub(1,2) == "1."
-					) or (
-						pver1 ~= nil and pver2 ~= nil and not (
+						plugins[pluginname].info.minimumved:sub(1,1) ~= "a" and
+						plugins[pluginname].info.minimumved:sub(1,1) ~= "b" and
+						plugins[pluginname].info.minimumved:sub(1,2) ~= "1."
+					) and (
+						pver1 == nil or pver2 == nil or (
 							tonumber(pver1) > ved_ver_groups[1] or
 							(tonumber(pver1) == ved_ver_groups[1] and tonumber(pver2) > ved_ver_groups[2])
 						)
 					) then
-						-- It is!
+						-- This Ved must've been released before anyone heard of the minimum version for this plugin!
+						plugins[pluginname].info.unsupported_reason = "too_new"
+					elseif plugins[pluginname].info.id == nil then
+						-- As of Ved 2.0, all plugins must have an ID
+						plugins[pluginname].info.unsupported_reason = "too_old"
+					elseif plugin_state.disabled_plugins[plugins[pluginname].info.id] then
+						-- This specific plugin is disabled
+						plugins[pluginname].info.unsupported_reason = "disabled"
+						-- Let's not count this towards the number of unsupported plugins.
+						unsupportedplugins = unsupportedplugins - 1
+					elseif not plugin_system_is_enabled() then
+						-- Plugin system is globally disabled
+						plugins[pluginname].info.unsupported_reason = "system_disabled"
+						-- Let's not count this towards the number of unsupported plugins.
+						unsupportedplugins = unsupportedplugins - 1
+					else
+						-- All checks passed, so it's supported!
+						plugins[pluginname].info.supported = true
+						unsupportedplugins = unsupportedplugins - 1
 
 						if love.filesystem.exists(pluginpath .. "/hooks") then
 							-- There are hooks, yay
@@ -280,10 +394,6 @@ function loadplugins()
 								end
 							end
 						end
-					else
-						-- Unrecognized, this Ved must've been released before anyone heard of the minimum version for this plugin!
-						plugins[pluginname].info.supported = false
-						unsupportedplugins = unsupportedplugins + 1
 					end
 				end
 			end
@@ -359,10 +469,25 @@ function loadpluginpages()
 		else
 			description = v.info.description
 		end
+		local unsupported_message = ""
+		if not v.info.supported then
+			local reason
+			if v.info.unsupported_reason == "too_new" then
+				reason = langkeys(L.PLUGIN_NOT_SUPPORTED_TOO_NEW, {v.info.minimumved})
+			elseif v.info.unsupported_reason == "too_old" then
+				reason = langkeys(L.PLUGIN_NOT_SUPPORTED_TOO_OLD, {ved_ver_human()})
+			elseif v.info.unsupported_reason == "disabled" then
+				reason = L.PLUGIN_NOT_SUPPORTED_DISABLED
+			end
+
+			if reason ~= nil then
+				unsupported_message = "\\&o+\n " .. reason:gsub("\n", "\\z&o+\n ") .. "\\z&o+\n\\&o+\n\n"
+			end
+		end
 		table.insert(helppages, {
 			subj = v.info.shortname,
 			imgs = {},
-			cont = (v.info.supported and "" or langkeys(L.PLUGIN_NOT_SUPPORTED_TOO_NEW, {v.info.minimumved}) .. "\n\n")
+			cont = unsupported_message
 				.. (v.info.overrideinfo and v.info.description or v.info.longname .. "\\Gh#\n\n"
 				.. plugin_author_and_version(v.info) .. "\n\\-\n\n"
 				.. description
@@ -400,11 +525,13 @@ function loadpluginpages()
 		imgs = {},
 		cont = L.ALL_PLUGINS .. "\\wh#\n\\C=\n\n\n"
 			.. table.concat(short_list, "\n") .. "\n\n"
+			.. ((not plugin_system_is_enabled()) and L.PLUGIN_SYSTEM_DISABLED .. "\\r\n\n" or "")
 			.. (unsupportedplugins > 0 and langkeys(L_PLU.NUMUNSUPPORTEDPLUGINS, {unsupportedplugins}) .. "\\r\n\n" or "")
 			.. "\\-\n\n"
 			.. L.ALL_PLUGINS_MOREINFO .. "\n\n"
 			.. L.ALL_PLUGINS_FOLDER .. "\n"
-			.. "file://" .. plugins_path .. "¤" .. plugins_path_disp .. "\\LCl"
+			.. "file://" .. plugins_path .. "¤" .. plugins_path_disp .. "\\LCl",
+		special = "plugin_index"
 	})
 
 	local any_available = false
@@ -444,11 +571,20 @@ function plugin_help_buttons(article)
 
 	if plugin.status == "installed" then
 		-- Guaranteed is_installed for this status
+		if plugin.info.id == nil then
+			-- We can never enable this plugin, or update it
+			return {"info", "delete"}
+		end
+
+		-- Since we have an ID, we can enable or disable it!
+		-- Is this plugin enabled or disabled?
+		local enable_btn = plugin_id_is_enabled(plugin.info.id) and "disable" or "enable"
+
 		if plugin.online ~= nil and plugin.online.info.link ~= ""
 		and plugin.online.info.version ~= plugin.info.version then
-			return {"info", "delete","update"}, plugin.status_pending
+			return {"info", "delete", "update", enable_btn}, plugin.status_pending
 		end
-		return {"info", "delete"}, plugin.status_pending
+		return {"info", "delete", enable_btn}, plugin.status_pending
 	elseif plugin.status == "missing" then
 		-- This plugin doesn't have a package file in our filesystem,
 		-- but it may still be in plugins if we just deleted it!
@@ -476,6 +612,18 @@ function plugin_help_action(article, pressed)
 	elseif article.special == "plugin_online" then
 		plugin = plugins_online[article.plugin_key]
 		plugin_online = plugin
+	end
+
+	if pressed == "enable" then
+		plugin_id_set_enabled(plugin.info.id, true)
+		plugin.status_pending = true
+		dialog.create(L.DONE_ENABLING_PLUGIN)
+		return
+	elseif pressed == "disable" then
+		plugin_id_set_enabled(plugin.info.id, false)
+		plugin.status_pending = true
+		dialog.create(L.DONE_DISABLING_PLUGIN)
+		return
 	end
 
 	if (pressed == "update" or pressed == "delete")

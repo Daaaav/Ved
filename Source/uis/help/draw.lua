@@ -369,7 +369,7 @@ return function()
 			local btn_w = 128-16
 			local btn_y = love.graphics.getHeight()-24
 			for k,v in pairs(buttons) do
-				local yellow = v == "update"
+				local yellow = v == "update" or v == "enable"
 				local label
 				if v == "install" then
 					label = L.INSTALL
@@ -379,6 +379,10 @@ return function()
 					label = L.DELETE
 				elseif v == "info" then
 					label = L.INFO
+				elseif v == "disable" then
+					label = L.DISABLE
+				elseif v == "enable" then
+					label = L.ENABLE
 				end
 
 				hoverrectangle(
@@ -397,10 +401,59 @@ return function()
 					mousepressed = true
 				end
 
-				btn_xr = btn_xr - 116
+				btn_xr = btn_xr - (btn_w+4)
 			end
 
 			if status_pending then
+				love.graphics.setColor(255,255,128)
+				font_ui:printf(L.RESTART_NEEDED, 0, btn_y + 4, btn_xr - 4, "right")
+				love.graphics.setColor(255,255,255)
+			end
+		elseif helppages[helparticle].special == "plugin_index" then
+			local btn_xr = love.graphics.getWidth()-28
+			local btn_w = 256-32
+			local btn_y = love.graphics.getHeight()-24
+
+			local is_enabled = plugin_system_is_enabled(true)
+			local yellow = not is_enabled
+			hoverrectangle(
+				yellow and 160 or 128,
+				yellow and 160 or 128,
+				yellow and 0 or 128,
+				128,
+				btn_xr - btn_w, btn_y,
+				btn_w, 16
+			)
+			font_ui:printf(
+				is_enabled and L.DISABLE_PLUGIN_SYSTEM or L.ENABLE_PLUGIN_SYSTEM,
+				btn_xr - btn_w,
+				btn_y + 4,
+				256-32,
+				"center"
+			)
+
+			if nodialog and love.mouse.isDown("l") and not mousepressed
+			and mouseon(btn_xr - btn_w, btn_y, 256-32, 16) then
+				if is_enabled then
+					dialog.create(
+						L.CONFIRM_DISABLE_PLUGIN_SYSTEM, DBS.YESNO,
+						function(button)
+							if button == DB.YES then
+								plugin_system_set_enabled(false)
+								dialog.create(L.DONE_DISABLING_PLUGIN_SYSTEM)
+							end
+						end
+					)
+				else
+					plugin_system_set_enabled(true)
+					dialog.create(L.DONE_ENABLING_PLUGIN_SYSTEM)
+				end
+				mousepressed = true
+			end
+
+			btn_xr = btn_xr - (btn_w+4)
+
+			if plugin_system_status_is_pending() then
 				love.graphics.setColor(255,255,128)
 				font_ui:printf(L.RESTART_NEEDED, 0, btn_y + 4, btn_xr - 4, "right")
 				love.graphics.setColor(255,255,255)
