@@ -1117,6 +1117,10 @@ function find_used_scripts()
 end
 
 function editorjumpscript(argscriptname, goingback, toline)
+	if argscriptname == nil then
+		return
+	end
+
 	if level.scripts[argscriptname] == nil then
 		-- Create script (but do not immediately go to it as we can just easily click again)
 		level.scripts[argscriptname] = {""}
