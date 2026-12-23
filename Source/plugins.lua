@@ -708,7 +708,12 @@ function plugin_help_action(article, pressed)
 					filename = plugin_online.info.filename
 				end
 
-				if filename ~= nil and love.filesystem.remove("plugins/" .. filename) then
+				local delete_success = false
+				if filename ~= nil then
+					love.filesystem.unmount("plugins/" .. filename)
+					delete_success = love.filesystem.remove("plugins/" .. filename)
+				end
+				if delete_success then
 					plugin.status = "missing"
 					plugin.status_pending = true
 				else

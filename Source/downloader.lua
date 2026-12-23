@@ -74,6 +74,7 @@ function install_whole_queue()
 	if queue[msg.id] ~= nil then
 		local q = queue[msg.id]
 		if q.kind == "plugin_update" then
+			love.filesystem.unmount("plugins/" .. q.old_filename)
 			love.filesystem.remove("plugins/" .. q.old_filename)
 		end
 
