@@ -393,7 +393,12 @@ return function()
 					btn_xr - btn_w, btn_y,
 					btn_w, 16
 				)
-				font_ui:printf(label, btn_xr - btn_w, btn_y + 4, 128-16, "center")
+				local text_y = btn_y + 4
+				local text_w, text_nlines = font_ui:getWrap(label, btn_w)
+				if text_w > btn_w or text_nlines > 1 then
+					text_y = btn_y
+				end
+				font_ui:printf(label, btn_xr - btn_w, text_y, 128-16, "center")
 
 				if nodialog and love.mouse.isDown("l") and not mousepressed
 				and mouseon(btn_xr - btn_w, btn_y, 128-16, 16) then
