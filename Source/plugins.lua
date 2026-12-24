@@ -86,7 +86,11 @@ local function save_state_file()
 	local xdisabled = xml:find(nil, "disabled_plugins")
 	xml:clear_open(xdisabled)
 	for k,v in pairs(plugin_state.disabled_plugins) do
-		xml:set_text(xml:add_element_in_last(xdisabled, "item"), k)
+		local el = xml:add_element_in_last(xdisabled, "item")
+		xml:set_text(el, k)
+		for k2,v2 in pairs(v) do
+			xml:set_attribute(el, k2, v2)
+		end
 	end
 	love.filesystem.write("plugin_state.xml", xml:export())
 end
@@ -112,7 +116,11 @@ local function load_state_file()
 	plugin_state.disabled_plugins = {}
 	local xdisabled = xml:find(nil, "disabled_plugins")
 	for xitem in xml:each_child_element(xdisabled, "item") do
-		plugin_state.disabled_plugins[xml:get_text(xitem)] = true
+		local attr = xml:get_attributes(xitem)
+		if attr.disabled_at ~= nil then
+			attr.disabled_at = tonumber(attr.disabled_at)
+		end
+		plugin_state.disabled_plugins[xml:get_text(xitem)] = attr
 	end
 end
 
@@ -129,7 +137,7 @@ function plugin_system_status_is_pending()
 end
 
 function plugin_id_is_enabled(id)
-	return not plugin_state.disabled_plugins[id]
+	return plugin_state.disabled_plugins[id] == nil
 end
 
 function plugin_system_set_enabled(enable)
@@ -148,7 +156,9 @@ function plugin_id_set_enabled(id, enable)
 	if enable then
 		plugin_state.disabled_plugins[id] = nil
 	else
-		plugin_state.disabled_plugins[id] = true
+		plugin_state.disabled_plugins[id] = {
+			disabled_at = os.time()
+		}
 	end
 	save_state_file()
 end
@@ -289,9 +299,11 @@ function loadplugins()
 					elseif plugins[pluginname].info.id == nil then
 						-- As of Ved 2.0, all plugins must have an ID
 						plugins[pluginname].info.unsupported_reason = "too_old"
-					elseif plugin_state.disabled_plugins[plugins[pluginname].info.id] then
+					elseif not plugin_id_is_enabled(plugins[pluginname].info.id) then
 						-- This specific plugin is disabled
 						plugins[pluginname].info.unsupported_reason = "disabled"
+						plugins[pluginname].info.disabled_at
+							= plugin_state.disabled_plugins[plugins[pluginname].info.id].disabled_at
 						-- Let's not count this towards the number of unsupported plugins.
 						unsupportedplugins = unsupportedplugins - 1
 					elseif not plugin_system_is_enabled() then
@@ -486,6 +498,9 @@ function loadpluginpages()
 				reason = langkeys(L.PLUGIN_NOT_SUPPORTED_TOO_OLD, {ved_ver_human()})
 			elseif v.info.unsupported_reason == "disabled" then
 				reason = L.PLUGIN_NOT_SUPPORTED_DISABLED
+				if v.info.disabled_at ~= nil then
+					reason = reason .. " (" .. format_date(v.info.disabled_at) .. ")"
+				end
 			end
 
 			if reason ~= nil then
