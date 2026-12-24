@@ -702,6 +702,9 @@ function plugin_help_action(article, pressed)
 					return
 				end
 
+				-- Make sure it's not still disabled...
+				plugin_id_set_enabled(plugin.info.id, true)
+
 				downloader.request(
 					kind,
 					download_id,
@@ -739,6 +742,9 @@ function plugin_help_action(article, pressed)
 				if delete_success then
 					plugin.status = "missing"
 					plugin.status_pending = true
+
+					-- Make sure it's not still disabled...
+					plugin_id_set_enabled(plugin.info.id, true)
 				else
 					dialog.create(langkeys(L.DELETE_FILE_ERROR, {filename}))
 				end
