@@ -182,6 +182,11 @@ function love.keypressed(key, scancode, isrepeat)
 		if coordsdialog.input:len() == 0 then
 			coordsdialog.lettermode = false
 		end
+	elseif coordsdialog.active and (key == "return" or key == "kpenter") then
+		if coordsdialog.input:len() == 3 then
+			local old_input = coordsdialog.input
+			coordsdialog.input = old_input:sub(1,2) .. "0" .. old_input:sub(3,3)
+		end
 	elseif takinginput and nodialog then
 		if key == "backspace" then
 			input = backspace(input)
