@@ -14,7 +14,7 @@ ved_ver_groups = {2,0}
 
 ved_ver_string = ved_ver_groups[1] .. "." .. ved_ver_groups[2]
 
-intermediate_version = true -- If true, this is a WIP version
+intermediate_version = false -- If true, this is a WIP version
 
 if intermediate_version then
 	-- Extra pair of brackets to not turn the number of bytes into the base for tonumber
