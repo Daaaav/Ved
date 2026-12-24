@@ -153,6 +153,14 @@ function plugin_id_set_enabled(id, enable)
 	save_state_file()
 end
 
+function get_plugin_path(id)
+	local pluginname = plugins_id_to_key[id]
+	if pluginname == nil then
+		error("get_plugin_path(\"" .. id .. "\"): Cannot find plugin!")
+	end
+	return plugins[pluginname].info.internal_pluginpath
+end
+
 function loadplugins()
 	cons("--Loading plugins...")
 
